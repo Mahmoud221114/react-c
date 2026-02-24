@@ -4,6 +4,35 @@ import Post from "./challeling/Post";
 import SideMenu from "./challeling/SideMenu";
 
 function App() {
+  const myPosts = [
+    {
+      id: 1,
+      namPer: "post 1",
+      text: "this is the post 1",
+      p: "the post 1",
+    },
+    {
+      id: 2,
+      namPer: "post 2",
+      text: "this is the post 2",
+      p: "the post 2",
+    },
+    {
+      id: 3,
+      namPer: "post 3",
+      text: "this is the post 3",
+      p: "the post 3",
+    },
+    {
+      id: 4,
+      namPer: "post 4",
+      text: "this is the post 4",
+      p: "the post 4",
+    },
+  ];
+  const renderedPosts = myPosts.map((post) => (
+    <Post key={post.id} namPer={post.namPer} text={post.text} p={post.p} />
+  ));
   return (
     <div className="App">
       <Header />
@@ -13,35 +42,13 @@ function App() {
           style={{ width: "60%", display: "flex", justifyContent: "center" }}
         >
           {/* == POSTS CONTAINER == */}
-          <div style={{ width: "70%" }}>
-            <Post namPer="20" text="Elarby" p="Mahmoud Elarby web" />
-            <Post text="hello world" p="dfdffdfddf" />
-            <Post text="post 3" p="the post 3" />
-          </div>
+          <div style={{ width: "70%" }}>{renderedPosts}</div>
 
           <div style={{ width: "30%", marginTop: "25px" }}>
             <SideMenu />
           </div>
         </div>
       </div>
-
-      {/* <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to refresh.
-        </p>
-
-        <h1>Tarmeez Academy</h1>
-
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header> */}
     </div>
   );
 }
